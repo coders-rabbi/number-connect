@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Number Connect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="stat">
+        <span>SCORE</span>
+        <strong id="score">0</strong>
+      </div>
+      <h1>NUMBER<br><em>CONNECT</em></h1>
+      <div class="stat best">
+        <span>BEST</span>
+        <strong id="best">0</strong>
+      </div>
+    </header>
+
+    <div class="preview" id="preview"></div>
+
+    <section class="board" id="board" aria-label="Game board">
+      <svg id="lines" viewBox="0 0 500 800" preserveAspectRatio="none"></svg>
+    </section>
+
+    <footer class="bottom">
+      <button id="restart">⟳ Restart</button>
+      <button id="sound">🔊 Sound</button>
+      <button id="undo">↶ Undo <b id="undoCount">3</b></button>
+    </footer>
+
+    <div class="modal" id="modal" hidden>
+      <div class="card">
+        <h2 id="modalTitle"></h2>
+        <p id="modalText"></p>
+        <div class="actions">
+          <button id="modalNo"></button>
+          <button id="modalYes" class="primary"></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

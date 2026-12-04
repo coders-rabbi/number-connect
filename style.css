@@ -1,0 +1,149 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --board-w: min(calc(100vw - 24px), calc((100vh - 230px) * 0.625), 440px);
+}
+@supports (height: 100dvh) {
+  :root { --board-w: min(calc(100vw - 24px), calc((100dvh - 230px) * 0.625), 440px); }
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 0%, #3b1d6e 0%, #140b2e 55%, #080514 100%);
+  color: #fff;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  overscroll-behavior: none;
+}
+
+.app {
+  width: var(--board-w);
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+h1 { font-size: 14px; letter-spacing: 3px; text-align: center; line-height: 1.2; }
+h1 em { font-style: normal; color: #5ef2ff; text-shadow: 0 0 12px #5ef2ff; }
+
+.stat {
+  min-width: 90px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  text-align: center;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .15);
+}
+.stat span { display: block; font-size: 10px; letter-spacing: 2px; opacity: .65; }
+.stat strong { font-size: 20px; }
+.stat.best strong { color: #ffd45e; }
+
+.preview { height: 36px; display: flex; justify-content: center; align-items: center; }
+.preview span {
+  padding: 4px 22px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 18px;
+  color: #fff;
+  background: var(--c);
+  box-shadow: 0 0 16px var(--c);
+}
+
+.board {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 8;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .04);
+  overflow: hidden;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.tile {
+  position: absolute;
+  width: 20%;
+  height: 12.5%;
+  padding: 4px;
+  pointer-events: none;
+  transition: left .18s ease-in, top .22s ease-in, opacity .18s;
+}
+.tile div {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: calc(var(--board-w) / 15);
+  background: radial-gradient(circle at 35% 28%, rgba(255,255,255,.45), transparent 45%), var(--c);
+  box-shadow: inset 0 -5px 8px rgba(0,0,0,.25), 0 0 10px -2px var(--c);
+  text-shadow: 0 2px 3px rgba(0,0,0,.45);
+  transition: transform .12s;
+}
+.tile.long div { font-size: calc(var(--board-w) / 19); }
+.tile.selected div { transform: scale(1.1); box-shadow: 0 0 0 3px #fff, 0 0 22px 4px var(--c); }
+.tile.pop div { animation: pop .28s ease-out; }
+.tile.gone { opacity: 0; }
+
+@keyframes pop {
+  0% { transform: scale(.7); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+#lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+#lines polyline {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .6;
+}
+
+.bottom { display: flex; justify-content: space-between; gap: 8px; }
+button {
+  flex: 1;
+  padding: 11px 8px;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .08);
+  color: #fff;
+  font: 700 14px "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+}
+button:disabled { opacity: .35; cursor: default; }
+button b { display: inline-block; min-width: 20px; border-radius: 99px; background: #ffd45e; color: #1b1035; }
+button.primary { background: linear-gradient(135deg, #7b5cff, #24c6dc); border: none; }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 3, 14, .75);
+  z-index: 10;
+}
+.modal[hidden] { display: none; }
+.card {
+  width: min(86vw, 320px);
+  padding: 24px;
+  border-radius: 20px;
+  background: #22144a;
+  border: 1px solid rgba(255, 255, 255, .2);
+  text-align: center;
+}
+.card p { margin: 10px 0 20px; opacity: .8; }
+.actions { display: flex; gap: 10px; }
+.actions button[hidden] { display: none; }
